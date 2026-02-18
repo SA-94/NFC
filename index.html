@@ -3,693 +3,1374 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الميدالية الذكية NFC - الحل الذكي للتعريف الرقمي</title>
-  <!-- خطوط وأيقونات -->
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta name="description" content="ميدالية NFC الذكية للتعريف الرقمي، مشاركة بياناتك ولمسة احترافية فورية بتصميم فاخر وأمان عالٍ." />
+  <title>الميدالية الذكية NFC | هوية رقمية فخمة بلمسة واحدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      --primary-color: #2563eb;
-      --secondary-color: #1e40af;
-      --accent-color: #60a5fa;
-      --text-color: #1f2937;
-      --light-bg: #f3f4f6;
-      --transition: all 0.3s ease;
-      --base-font: 16px;
+      --bg: #060913;
+      --surface: #101525;
+      --surface-2: #181f34;
+      --text: #eef2ff;
+      --text-soft: #b3bdd8;
+      --brand: #7c5cff;
+      --brand-2: #2dd4bf;
+      --ok: #4ade80;
+      --danger: #fb7185;
+      --stroke: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+      --radius-lg: 26px;
+      --container: min(1160px, 92vw);
     }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Tajawal', sans-serif;
     }
-    html { font-size: var(--base-font); }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: var(--light-bg);
-      color: var(--text-color);
+      font-family: "Tajawal", sans-serif;
+      background:
+        radial-gradient(1200px 700px at 80% -10%, rgba(124, 92, 255, 0.28), transparent 65%),
+        radial-gradient(900px 500px at 12% 0%, rgba(45, 212, 191, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
       line-height: 1.7;
+      min-height: 100vh;
     }
-    /* شريط علوي لرقم الواتساب */
-    .top-bar {
-      background-color: var(--secondary-color);
-      padding: 0.4rem 1rem;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .top-bar .container {
-      max-width: 1200px;
+
+    .container {
+      width: var(--container);
       margin: 0 auto;
-      color: #fff;
+    }
+
+    .top-bar {
+      border-bottom: 1px solid var(--stroke);
+      background: rgba(5, 8, 22, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-bar .container {
+      min-height: 48px;
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-soft);
       font-size: 0.95rem;
     }
-    .top-bar a {
-      color: #fff;
-      text-decoration: underline;
+
+    .top-actions {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
     }
-    /* الهيدر */
+
+    .top-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e5ebff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .top-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(124, 92, 255, 0.5);
+    }
+
     .header {
-      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
       position: sticky;
       top: 0;
-      z-index: 999;
-      padding: 0.5rem 1rem;
+      z-index: 50;
+      background: rgba(7, 12, 29, 0.75);
+      border-bottom: 1px solid var(--stroke);
+      backdrop-filter: blur(10px);
     }
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
+
+    .nav {
+      min-height: 72px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
     }
-    .logo {
-      color: #fff;
-      text-decoration: none;
-      font-size: 1.25rem;
-      font-weight: 700;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
     }
+
+    .brand i {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 8px 24px rgba(79, 141, 255, 0.45);
+    }
+
     .nav-links {
       list-style: none;
       display: flex;
-      gap: 1.5rem;
-    }
-    .nav-link {
-      color: rgba(255,255,255,0.9);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 1rem;
-      position: relative;
-      transition: var(--transition);
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #fff;
-      transition: var(--transition);
-    }
-    .nav-link:hover { color: #fff; }
-    .nav-link:hover::after { width: 100%; }
-    /* الأقسام العامة */
-    .section {
-      padding: 3rem 1rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .section-title {
-      text-align: center;
-      font-size: 1.8rem;
-      color: var(--secondary-color);
-      margin-bottom: 1.5rem;
-      position: relative;
-    }
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -0.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 3px;
-      background: var(--accent-color);
-    }
-    /* قسم المميزات */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.5rem;
-    }
-    .feature-card {
-      background: #fff;
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-      border: 1px solid rgba(0,0,0,0.1);
-      text-align: center;
-      transition: var(--transition);
-    }
-    .feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 12px rgba(0,0,0,0.1);
-    }
-    .feature-card i {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-      color: var(--primary-color);
-    }
-    .feature-title {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      color: var(--secondary-color);
-    }
-    /* قسم الفوائد */
-    .benefits-section {
-      background: #f8fafc;
-      padding: 2.5rem 1rem;
-    }
-    .benefits-grid {
-      display: grid;
-      gap: 1.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    }
-    .benefit-card {
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 0.75rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-      border: 1px solid rgba(0,0,0,0.1);
-    }
-    .benefit-card h3 {
-      font-size: 1.1rem;
-      color: var(--secondary-color);
-      margin-bottom: 0.8rem;
-      display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 1.2rem;
+      color: var(--text-soft);
+      font-weight: 600;
     }
-    .icon-highlight { font-size: 1.5rem; color: var(--primary-color); }
-    /* خطوات الاستخدام */
-    .step-list {
-      counter-reset: step-counter;
-      list-style: none;
-      margin-top: 0.5rem;
+
+    .nav-links a {
+      transition: 0.25s ease;
     }
-    .step-item {
-      counter-increment: step-counter;
-      margin-bottom: 1rem;
-      position: relative;
-      padding-left: 1.8rem;
-      font-size: 0.95rem;
+
+    .nav-links a:hover {
+      color: #fff;
     }
-    .step-item::before {
-      content: counter(step-counter) ". ";
-      position: absolute;
-      left: 0;
-      font-weight: bold;
-      color: var(--primary-color);
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.78rem 1.3rem;
+      min-height: 46px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      white-space: nowrap;
     }
-    .tips-box {
-      background: #dbeafe;
-      padding: 1rem;
-      border-radius: 0.5rem;
-      border-right: 4px solid var(--primary-color);
-      margin-top: 1.5rem;
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(140deg, var(--brand), var(--brand-2));
+      box-shadow: 0 12px 32px rgba(79, 141, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px rgba(79, 141, 255, 0.48);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--stroke);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero {
+      padding: 5rem 0 3.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(24, 31, 52, 0.86), rgba(12, 16, 28, 0.9));
+      box-shadow: var(--shadow);
+      padding: 1.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 3rem);
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: var(--text-soft);
+      max-width: 62ch;
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .stat {
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 0.8rem;
+      background: rgba(255, 255, 255, 0.04);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .stat span {
+      color: var(--text-soft);
       font-size: 0.9rem;
     }
-    /* قسم الأسعار */
-    .pricing-section {
-      background: #fff;
-      padding: 2.5rem 1rem;
+
+    .product-view {
+      display: grid;
+      gap: 0.8rem;
+      height: 100%;
     }
+
+    .product-main {
+      min-height: 340px;
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(150deg, rgba(124, 92, 255, 0.17), rgba(45, 212, 191, 0.08));
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .product-main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.12), transparent 55%);
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #dcfce7;
+      background: rgba(74, 222, 128, 0.15);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .product-main img {
+      width: min(360px, 92%);
+      max-height: 300px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.42));
+      transition: transform 0.25s ease;
+      z-index: 1;
+    }
+
+    .product-main img:hover {
+      transform: scale(1.03);
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+    }
+
+    .thumb-btn {
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      padding: 0.25rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .thumb-btn:hover {
+      border-color: rgba(124, 92, 255, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .thumb-btn.active {
+      border-color: rgba(124, 92, 255, 0.95);
+      box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.22);
+    }
+
+    .thumbs img {
+      width: 100%;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 9px;
+      opacity: 0.96;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .section {
+      padding: 3.1rem 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 1.7rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+      margin-bottom: 0.55rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--text-soft);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid var(--stroke);
+      background: rgba(12, 19, 42, 0.85);
+      padding: 1.15rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .card i {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: rgba(79, 141, 255, 0.16);
+      color: #b8ceff;
+      margin-bottom: 0.7rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .step {
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(79, 141, 255, 0.12), rgba(17, 28, 60, 0.45));
+      padding: 1rem;
+      position: relative;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(140deg, var(--brand), var(--brand-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1rem;
-    }
-    .price-card {
-      background: #fff;
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-      border: 1px solid rgba(0,0,0,0.1);
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
-    /* عرض عدة صور للميدالية */
-    .price-images {
-      display: flex;
-      gap: 0.5rem;
-      justify-content: center;
+
+    .price-card {
+      border-radius: 20px;
+      border: 1px solid var(--stroke);
+      background: rgba(11, 18, 40, 0.92);
+      padding: 1.3rem;
+      position: relative;
+      overflow: hidden;
     }
-    .price-images img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 0.5rem;
-      border: 1px solid #ddd;
-    }
-    .price-info h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      color: var(--secondary-color);
+
+    .price-card .ribbon {
+      position: absolute;
+      top: 14px;
+      left: -38px;
+      transform: rotate(-35deg);
+      width: 150px;
       text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: linear-gradient(140deg, #4ade80, #22c55e);
+      color: #052e16;
+      padding: 0.2rem 0;
     }
-    .price-info p {
-      font-size: 0.95rem;
-      margin: 0;
-      text-align: center;
-    }
-    /* قسم الشروحات (صورة GIF توضيحية) */
-    .video-section {
-      background: #fff;
-      padding: 2.5rem 1rem;
-      text-align: center;
-    }
-    .video-section img {
-      width: 100%;
-      max-width: 560px;
-      border: none;
-      border-radius: 0.5rem;
-    }
-    /* قسم التقييمات */
-    .testimonials-section {
-      background: #f8fafc;
-      padding: 2.5rem 1rem;
-    }
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1rem;
-    }
-    .testimonial-card {
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 0.75rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-      border: 1px solid rgba(0,0,0,0.1);
-      text-align: center;
-      font-size: 0.95rem;
-    }
-    .testimonial-rating {
-      margin-bottom: 0.5rem;
-      color: #facc15;
+
+    .price-title {
       font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
     }
-    .testimonial-card p {
-      margin-bottom: 0.75rem;
+
+    .old-price {
+      color: #9fb3e9;
+      text-decoration: line-through;
     }
-    .testimonial-card .author {
-      font-weight: bold;
-      color: var(--secondary-color);
-    }
-    /* قسم الأسئلة الشائعة */
-    .faq-section {
-      background: #fff;
-      padding: 2.5rem 1rem;
-    }
-    .faq-item {
-      margin-bottom: 1rem;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 0.5rem;
-    }
-    .faq-item summary {
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .faq-item p {
-      font-size: 0.95rem;
-      margin-top: 0.5rem;
-      color: #374151;
-    }
-    /* قسم العرض الخاص (العد التنازلي) */
-    .offer-section {
-      background: var(--accent-color);
-      color: #fff;
-      padding: 2.5rem 1rem;
-      text-align: center;
-    }
-    .offer-section h2 {
+
+    .new-price {
       font-size: 1.8rem;
+      font-weight: 800;
+      color: #e8f0ff;
+      margin: 0.15rem 0 0.5rem;
+    }
+
+    .price-features {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
       margin-bottom: 1rem;
     }
+
+    .price-features li {
+      color: var(--text-soft);
+      font-size: 0.94rem;
+    }
+
+    .price-features i {
+      color: var(--ok);
+      margin-left: 0.45rem;
+    }
+
     .countdown {
-      font-size: 1.5rem;
-      font-weight: bold;
+      margin-top: 0.7rem;
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+      color: #dbeafe;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
     }
-    /* قسم التواصل */
-    .contact-section {
-      background: var(--secondary-color);
-      padding: 3rem 1rem;
+
+    .tutorial-media {
+      border: 1px solid var(--stroke);
+      border-radius: 20px;
+      padding: 0.9rem;
+      background: linear-gradient(180deg, rgba(124, 92, 255, 0.12), rgba(12, 18, 35, 0.9));
+      box-shadow: var(--shadow);
+    }
+
+    .tutorial-media img {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tutorial-note {
+      margin-top: 0.65rem;
+      color: var(--text-soft);
+      font-size: 0.92rem;
       text-align: center;
     }
-    .contact-section h2 {
-      color: #fff;
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
+
+    .testimonials-wrap {
+      border: 1px solid var(--stroke);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1rem;
     }
-    .contact-section p {
-      color: rgba(255,255,255,0.9);
-      margin-bottom: 1rem;
+
+    .testimonials-slider {
+      direction: ltr;
+      overflow: hidden;
+      border-radius: 14px;
+      min-height: 190px;
+    }
+
+    .testimonials-track {
+      display: flex;
+      transition: transform 0.45s ease;
+      will-change: transform;
+    }
+
+    .quote {
+      flex: 0 0 100%;
+      min-width: 100%;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      direction: rtl;
+      text-align: right;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.15rem;
+      background: linear-gradient(180deg, rgba(124, 92, 255, 0.11), rgba(45, 212, 191, 0.05));
+    }
+
+    .quote .stars {
+      color: #fcd34d;
+      margin-bottom: 0.4rem;
       font-size: 0.95rem;
     }
-    .social-links {
+
+    .quote p {
+      color: var(--text-soft);
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+
+    .quote strong {
+      font-size: 0.9rem;
+      color: #dbe7ff;
+    }
+
+    .testimonial-controls {
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .testimonial-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e8edff;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .testimonial-btn:hover {
+      background: rgba(124, 92, 255, 0.22);
+      border-color: rgba(124, 92, 255, 0.7);
+    }
+
+    .testimonial-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0 0.2rem;
+    }
+
+    .testimonial-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      transition: 0.2s ease;
+    }
+
+    .testimonial-dot.active {
+      width: 22px;
+      background: linear-gradient(140deg, var(--brand), var(--brand-2));
+    }
+
+    .faq {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .faq details {
+      border: 1px solid var(--stroke);
+      border-radius: 13px;
+      padding: 0.8rem 0.95rem;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq p {
+      color: var(--text-soft);
+      margin-top: 0.45rem;
+      font-size: 0.94rem;
+    }
+
+    .contact {
+      padding-bottom: 4rem;
+    }
+
+    .contact-card {
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      padding: 1.5rem;
+      background: linear-gradient(140deg, rgba(79, 141, 255, 0.18), rgba(0, 215, 255, 0.1));
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card h2 {
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-card p {
+      color: #d9e7ff;
+      margin-bottom: 1rem;
+    }
+
+    .contact-actions {
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.65rem;
     }
-    .social-link {
-      color: #fff;
-      font-size: 1.8rem;
-      transition: var(--transition);
-    }
-    .social-link:hover { transform: scale(1.1); }
-    /* التذييل */
+
     .footer {
-      background: #e5e7eb;
+      border-top: 1px solid var(--stroke);
+      padding: 1.25rem 0 1.45rem;
       text-align: center;
-      padding: 0.75rem;
-      font-size: 0.9rem;
-      color: #374151;
+      color: #dbe4ff;
+      font-size: 0.96rem;
+      background: rgba(7, 12, 24, 0.7);
     }
-    /* استجابة للجوال */
-    @media (max-width: 768px) {
-      .section-title { font-size: 1.5rem; }
-      .feature-card i { font-size: 1.6rem; }
-      .feature-title { font-size: 1.1rem; }
-      .contact-section h2 { font-size: 1.6rem; }
+
+    .footer strong {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .footer-sub {
+      margin-top: 0.22rem;
+      color: #a8b6da;
+      font-size: 0.84rem;
+    }
+
+    .mobile-dock {
+      display: none;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .testimonials {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .top-bar .container {
+        min-height: auto;
+        padding: 0.55rem 0;
+      }
+
+      .top-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .top-btn {
+        min-height: 34px;
+        font-size: 0.82rem;
+      }
+
+      .nav {
+        min-height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav .btn-primary {
+        display: none;
+      }
+
+      .brand {
+        font-size: 1rem;
+      }
+
+      .grid-3,
+      .steps,
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2.8rem;
+        padding-bottom: 2.2rem;
+      }
+
+      .hero-grid {
+        gap: 0.85rem;
+      }
+
+      .product-view {
+        order: -1;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+        line-height: 1.35;
+      }
+
+      .hero p {
+        font-size: 0.98rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .hero-actions {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.45rem;
+      }
+
+      .stat {
+        padding: 0.62rem 0.4rem;
+      }
+
+      .stat strong {
+        font-size: 1.03rem;
+      }
+
+      .stat span {
+        font-size: 0.8rem;
+      }
+
+      .section {
+        padding: 2.2rem 0;
+      }
+
+      .section-head {
+        margin-bottom: 1.15rem;
+      }
+
+      .section-head h2 {
+        font-size: 1.35rem;
+      }
+
+      .section-head p {
+        font-size: 0.92rem;
+      }
+
+      .product-main {
+        min-height: 250px;
+      }
+
+      .product-main img {
+        max-height: 205px;
+      }
+
+      .thumbs {
+        gap: 0.45rem;
+      }
+
+      .thumb-btn {
+        min-height: 66px;
+      }
+
+      .thumbs img {
+        height: 54px;
+      }
+
+      .new-price {
+        font-size: 1.55rem;
+      }
+
+      .tutorial-media {
+        padding: 0.7rem;
+      }
+
+      .tutorial-media img {
+        max-height: 300px;
+      }
+
+      .tutorial-note {
+        font-size: 0.88rem;
+      }
+
+      .testimonials-slider,
+      .quote {
+        min-height: 170px;
+      }
+
+      .countdown {
+        margin-top: 0.9rem;
+      }
+
+      .contact {
+        padding-bottom: 2rem;
+      }
+
+      .panel,
+      .price-card,
+      .contact-card {
+        padding: 1.1rem;
+      }
+
+      .mobile-dock {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        z-index: 70;
+        display: block;
+        padding: 0.55rem 0.8rem calc(0.55rem + env(safe-area-inset-bottom));
+        background: rgba(8, 11, 20, 0.86);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--stroke);
+      }
+
+      .mobile-dock .row {
+        width: var(--container);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+      }
+
+      .mobile-dock .btn {
+        min-height: 48px;
+        font-size: 0.95rem;
+        padding: 0.7rem 0.85rem;
+      }
+
+      .footer {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand {
+        font-size: 0.92rem;
+      }
+
+      .brand i {
+        width: 30px;
+        height: 30px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-dock .row {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- الهيدر -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-actions">
+        <a class="top-btn" href="#tutorial">
+          <i class="fa-solid fa-circle-play"></i> الشرح
+        </a>
+        <a class="top-btn" href="#reviews">
+          <i class="fa-solid fa-star"></i> التقييمات
+        </a>
+        <a class="top-btn" href="#pricing">
+          <i class="fa-solid fa-tags"></i> العرض
+        </a>
+      </div>
+    </div>
+  </div>
+
   <header class="header">
-    <nav class="nav-container">
-      <a href="#" class="logo">الميدالية الذكية</a>
+    <div class="container nav">
+      <a href="#home" class="brand"><i class="fa-solid fa-tag"></i> الميدالية الذكية NFC</a>
       <ul class="nav-links">
-        <li><a href="#features" class="nav-link">المميزات</a></li>
-        <li><a href="#benefits" class="nav-link">الفوائد</a></li>
-        <li><a href="#contact" class="nav-link">التواصل</a></li>
+        <li><a href="#features">المميزات</a></li>
+        <li><a href="#how">طريقة الاستخدام</a></li>
+        <li><a href="#tutorial">الشرح</a></li>
+        <li><a href="#pricing">الأسعار</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
       </ul>
-    </nav>
+      <a class="btn btn-primary" href="#contact"><i class="fa-brands fa-whatsapp"></i> اطلب الآن</a>
+    </div>
   </header>
 
-  <!-- المحتوى الرئيسي -->
-  <main>
-    <!-- قسم المميزات -->
-    <section class="section" id="features">
-      <h2 class="section-title">الحل الذكي للتعريف الرقمي</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <i class="fas fa-id-card"></i>
-          <h3 class="feature-title">بطاقة تعريف ذكية</h3>
-          <p>شارك معلوماتك بلمسة واحدة باستخدام تقنية NFC</p>
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="panel">
+          <h1>هوية رقمية فخمة بلمسة واحدة</h1>
+          <p>
+            الميدالية الذكية NFC تخلّيك تشارك معلومات التواصل، الهوية المهنية، والبيانات الطبية بسرعة وأناقة.
+            تصميم راقٍ، حماية قوية، وتجربة حديثة تعكس احترافيتك من أول لحظة.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/966535964292" target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i> شراء عبر واتساب
+            </a>
+            <a class="btn btn-ghost" href="#pricing"><i class="fa-solid fa-tags"></i> شاهد العروض</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>1 ثانية</strong><span>مشاركة فورية</span></div>
+            <div class="stat"><strong>IP68</strong><span>مقاومة للماء</span></div>
+            <div class="stat"><strong>24/7</strong><span>تحديث دائم</span></div>
+          </div>
         </div>
-        <div class="feature-card">
-          <i class="fas fa-shield-alt"></i>
-          <h3 class="feature-title">أمان متطور</h3>
-          <p>تشفير عالي يحمي بياناتك الشخصية من الوصول غير المصرح</p>
-        </div>
-        <div class="feature-card">
-          <i class="fas fa-cogs"></i>
-          <h3 class="feature-title">تخصيص كامل</h3>
-          <p>حوّل الميدالية إلى بطاقة تعريف وظيفية أو صحية أو للتحكم بالأجهزة</p>
+
+        <div class="panel product-view">
+          <div class="product-main">
+            <span class="badge">إصدار 2026</span>
+            <img id="mainProductImage" src="https://ae-pic-a1.aliexpress-media.com/kf/H0068b42ebb7345ccb72b1ed7589fc7bct.jpg_220x220q75.jpg_.avif" alt="ميدالية NFC الذكية" />
+          </div>
+          <div class="thumbs">
+            <button class="thumb-btn active" type="button" data-src="https://ae-pic-a1.aliexpress-media.com/kf/H0068b42ebb7345ccb72b1ed7589fc7bct.jpg_220x220q75.jpg_.avif" aria-label="عرض الصورة الأولى">
+              <img src="https://ae-pic-a1.aliexpress-media.com/kf/H0068b42ebb7345ccb72b1ed7589fc7bct.jpg_220x220q75.jpg_.avif" alt="عرض 1" />
+            </button>
+            <button class="thumb-btn" type="button" data-src="https://ae-pic-a1.aliexpress-media.com/kf/Headebf8df7c7401a98df1a62794a3f55V.jpg_220x220q75.jpg_.avif" aria-label="عرض الصورة الثانية">
+              <img src="https://ae-pic-a1.aliexpress-media.com/kf/Headebf8df7c7401a98df1a62794a3f55V.jpg_220x220q75.jpg_.avif" alt="عرض 2" />
+            </button>
+            <button class="thumb-btn" type="button" data-src="https://ae-pic-a1.aliexpress-media.com/kf/H0fb51e69b82144ea910deea2ca54ff11z.jpg_220x220q75.jpg_.avif" aria-label="عرض الصورة الثالثة">
+              <img src="https://ae-pic-a1.aliexpress-media.com/kf/H0fb51e69b82144ea910deea2ca54ff11z.jpg_220x220q75.jpg_.avif" alt="عرض 3" />
+            </button>
+            <button class="thumb-btn" type="button" data-src="https://ae-pic-a1.aliexpress-media.com/kf/H65dbd8e372694b97b4d9280ed0e8ba6ah.jpg_220x220q75.jpg_.avif" aria-label="عرض الصورة الرابعة">
+              <img src="https://ae-pic-a1.aliexpress-media.com/kf/H65dbd8e372694b97b4d9280ed0e8ba6ah.jpg_220x220q75.jpg_.avif" alt="عرض 4" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- قسم الفوائد -->
-    <section class="benefits-section" id="benefits">
+    <section id="features" class="section">
       <div class="container">
-        <h2 class="section-title" style="color: #1e3a8a;">لماذا تختار الميدالية الذكية؟</h2>
-        <div class="benefits-grid">
-          <div class="benefit-card">
-            <h3><i class="fas fa-magic icon-highlight"></i> الاستخدامات المبتكرة</h3>
-            <ul style="list-style: none; line-height: 1.5; font-size: 0.95rem;">
-              <li><i class="fas fa-check-circle" style="color: #10b981; margin-left: 0.5rem;"></i> مشاركة فورية لبيانات التواصل</li>
-              <li><i class="fas fa-check-circle" style="color: #10b981; margin-left: 0.5rem;"></i> تحديث البيانات عن بُعد</li>
-              <li><i class="fas fa-check-circle" style="color: #10b981; margin-left: 0.5rem;"></i> تخزين المعلومات الطبية الطارئة</li>
-              <li><i class="fas fa-check-circle" style="color: #10b981; margin-left: 0.5rem;"></i> التحكم في الأجهزة الذكية</li>
+        <div class="section-head">
+          <h2>مميزات ترفع قيمة حضورك</h2>
+          <p>كل شيء مصمم ليعطي انطباع احترافي قوي من أول تفاعل.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <i class="fa-solid fa-id-card"></i>
+            <h3>تعريف رقمي فوري</h3>
+            <p>مشاركة بياناتك المهنية والاجتماعية بمجرد تقريب الجوال من الميدالية.</p>
+          </article>
+          <article class="card">
+            <i class="fa-solid fa-lock"></i>
+            <h3>أمان متقدم</h3>
+            <p>تفعيل حماية إضافية بالرمز أو البصمة حسب إعدادات هاتف المستخدم.</p>
+          </article>
+          <article class="card">
+            <i class="fa-solid fa-pen-ruler"></i>
+            <h3>تخصيص بلا حدود</h3>
+            <p>مناسبة للأعمال، الفعاليات، الحالات الطبية، والهوية الشخصية الذكية.</p>
+          </article>
+          <article class="card">
+            <i class="fa-solid fa-wifi"></i>
+            <h3>تحديث عن بُعد</h3>
+            <p>عدّل المعلومات في أي وقت بدون تغيير الميدالية نفسها.</p>
+          </article>
+          <article class="card">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <h3>جاهزة للنمو</h3>
+            <p>توسّع لاحقًا بربطها بصفحة شخصية، ملف أعمال، أو متجر صغير.</p>
+          </article>
+          <article class="card">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>تجربة سريعة</h3>
+            <p>استجابة فائقة في الاستخدام اليومي بدون تطبيقات معقدة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>طريقة الاستخدام</h2>
+          <p>٤ خطوات بسيطة جدًا وتكون جاهز خلال أقل من دقيقة.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>فعّل NFC</h3>
+            <p>من إعدادات الجهاز، فعّل خاصية NFC مرة واحدة فقط.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>قرّب الجوال</h3>
+            <p>المسافة المناسبة 1-5 سم للحصول على قراءة سريعة.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>نفّذ الإجراء</h3>
+            <p>مشاركة بيانات، فتح رابط، حفظ جهة اتصال، أو عرض بطاقة.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">4</div>
+            <h3>حدّث وقت ما تبغى</h3>
+            <p>أي تعديل لاحق يظهر مباشرة بدون استبدال المنتج.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>الأسعار والعروض</h2>
+          <p>عرض قوي لفترة محدودة + إمكانية برمجة صفحة مخصصة حسب احتياجك.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="ribbon">خصم 56%</span>
+            <h3 class="price-title">الميدالية الذكية NFC</h3>
+            <p class="old-price">قبل: 57 ريال</p>
+            <p class="new-price">25 ريال</p>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-circle-check"></i>ميدالية عملية بتصميم أنيق</li>
+              <li><i class="fa-solid fa-circle-check"></i>تحديث بيانات مستمر</li>
+              <li><i class="fa-solid fa-circle-check"></i>متوافقة مع أغلب الأجهزة الحديثة</li>
             </ul>
-          </div>
-          <div class="benefit-card">
-            <h3><i class="fas fa-mobile-alt icon-highlight"></i> كيفية الاستخدام</h3>
-            <ul class="step-list">
-              <li class="step-item">تفعيل خاصية NFC في الجوال</li>
-              <li class="step-item">تقريب الجوال من الميدالية (1-5 سم)</li>
-              <li class="step-item">اختيار الإجراء المطلوب (مشاركة - حفظ - تشغيل)</li>
-              <li class="step-item">استمتع بالمميزات (تحديث فوري - أمان - تحكم عن بعد)</li>
+            <a class="btn btn-primary" href="https://wa.me/966535964292" target="_blank" rel="noopener">ابدأ الطلب</a>
+            <div class="countdown"><i class="fa-regular fa-clock"></i><span id="countdown">00:00:00:00</span></div>
+          </article>
+
+          <article class="price-card">
+            <h3 class="price-title">برمجة صفحة تعريف مخصصة</h3>
+            <p class="old-price">حسب المتطلبات</p>
+            <p class="new-price">50 - 250 ريال</p>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-circle-check"></i>تصميم شخصي أو تجاري</li>
+              <li><i class="fa-solid fa-circle-check"></i>ربط مباشر مع NFC</li>
+              <li><i class="fa-solid fa-circle-check"></i>تسليم سريع + دعم للتعديل</li>
             </ul>
-          </div>
-        </div>
-        <div class="tips-box">
-          <h4 style="display: flex; align-items: center; font-size: 1rem; font-weight: bold; margin-bottom: 0.5rem;">
-            <i class="fas fa-lightbulb icon-highlight"></i>
-            نصائح استثنائية
-          </h4>
-          <ul style="list-style: none; line-height: 1.4; font-size: 0.9rem;">
-            <li style="display: flex; align-items: center;">
-              <i class="fas fa-circle-check" style="color: #3b82f6; margin-left: 0.5rem;"></i>
-              تحديث بياناتك بدون الحاجة لاستبدال الميدالية
-            </li>
-            <li style="display: flex; align-items: center;">
-              <i class="fas fa-circle-check" style="color: #3b82f6; margin-left: 0.5rem;"></i>
-              إمكانية قفل الوصول بالبصمة أو الرمز السري
-            </li>
-            <li style="display: flex; align-items: center;">
-              <i class="fas fa-circle-check" style="color: #3b82f6; margin-left: 0.5rem;"></i>
-              تصميم مقاوم للماء والغبار (IP68)
-            </li>
-          </ul>
+            <a class="btn btn-ghost" href="https://wa.me/966535964292" target="_blank" rel="noopener">اطلب صفحة مخصصة</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- قسم الأسعار والعروض -->
-    <section class="pricing-section" id="pricing">
-      <h2 class="section-title">الأسعار والعروض</h2>
-      <div class="pricing-grid">
-        <!-- بطاقة الميدالية الذكية -->
-        <div class="price-card">
-          <div class="price-images">
-            <img src="https://ae-pic-a1.aliexpress-media.com/kf/H0068b42ebb7345ccb72b1ed7589fc7bct.jpg_220x220q75.jpg_.avif" alt="صورة أولى" />
-            <img src="https://ae-pic-a1.aliexpress-media.com/kf/Headebf8df7c7401a98df1a62794a3f55V.jpg_220x220q75.jpg_.avif" alt="صورة ثانية" />
-            <img src="https://ae-pic-a1.aliexpress-media.com/kf/H0fb51e69b82144ea910deea2ca54ff11z.jpg_220x220q75.jpg_.avif" alt="صورة ثالثة" />
-            <img src="https://ae-pic-a1.aliexpress-media.com/kf/H65dbd8e372694b97b4d9280ed0e8ba6ah.jpg_220x220q75.jpg_.avif" alt="صورة رابعة" />
-            <img src="https://ae-pic-a1.aliexpress-media.com/kf/H1acfe8ebc35041dfadc0af5de26d5006t.jpg_220x220q75.jpg_.avif" alt="صورة رابعة" />
-
-          </div>
-          <div class="price-info">
-            <h3>الميدالية الذكية</h3>
-            <p>
-              السعر قبل العرض: <del>57 ريال</del><br>
-              السعر بعد العرض: <strong>25 ريال</strong>
-            </p>
-          </div>
+    <section id="tutorial" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>الشرح التوضيحي</h2>
+          <p>شوف الطريقة عمليًا بخطوات بسيطة وواضحة قبل الطلب.</p>
         </div>
-        <!-- بطاقة برمجة الموقع -->
-        <div class="price-card">
-          <div class="price-image">
-          <div class="price-info">
-            <h3>برمجة موقع مخصص</h3>
-            <p>السعر: <strong>من 50 إلى 250 ريال</strong></p>
+        <div class="tutorial-media">
+          <img src="https://assets-v2.lottiefiles.com/a/a68e4064-1166-11ee-a842-97da89eaf7c1/U2j3q65a2b.gif" alt="شرح استخدام ميدالية NFC" />
+          <p class="tutorial-note">الشرح يوضح طريقة تقريب الجوال، قراءة الميدالية، وتحديث البيانات بسهولة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>آراء العملاء</h2>
+          <p>تجارب حقيقية من مستخدمين استخدموا المنتج فعليًا.</p>
+        </div>
+        <div class="testimonials-wrap">
+          <div class="testimonials-slider" id="testimonialsSlider">
+            <div class="testimonials-track" id="testimonialsTrack">
+              <article class="quote">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>فرق معي في الاجتماعات، صار التواصل أسهل وأكثر احترافية.</p>
+                <strong>سارة</strong>
+              </article>
+              <article class="quote">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                <p>الخدمة ممتازة، والتحديث السريع للمعلومات نقطة قوة كبيرة.</p>
+                <strong>محمد</strong>
+              </article>
+              <article class="quote">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>حل عملي وأنيق جدًا، خصوصًا في المعارض والفعاليات.</p>
+                <strong>ليلى</strong>
+              </article>
+              <article class="quote">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>مظهر الصفحة ممتاز على الجوال، والطلب صار أسرع بكثير.</p>
+                <strong>نورة</strong>
+              </article>
+            </div>
+          </div>
+          <div class="testimonial-controls">
+            <button class="testimonial-btn" id="nextTestimonial" type="button" aria-label="التالي">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="testimonial-dots" id="testimonialDots"></div>
+            <button class="testimonial-btn" id="prevTestimonial" type="button" aria-label="السابق">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- قسم الشروحات (صورة GIF توضيحية) -->
-    <section class="video-section" id="video">
-      <h2 class="section-title">شاهد الشرح التوضيحي</h2>
-      <img src="https://assets-v2.lottiefiles.com/a/a68e4064-1166-11ee-a842-97da89eaf7c1/U2j3q65a2b.gif" alt="شرح الميدالية الذكية" />
-    </section>
-
-    <!-- قسم تقييمات العملاء -->
-    <section class="testimonials-section" id="testimonials">
-      <h2 class="section-title">آراء العملاء</h2>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p>"الميدالية غيرت حياتي، الآن أشارك بياناتي بسهولة وأمان."</p>
-          <p class="author">سارة</p>
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>الأسئلة الشائعة</h2>
+          <p>أجوبة سريعة عن أهم الاستفسارات قبل الطلب.</p>
         </div>
-        <div class="testimonial-card">
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star-half-alt"></i>
-          </div>
-          <p>"خدمة ممتازة وسرعة التحديث جعلتني أشعر بالأمان."</p>
-          <p class="author">محمد</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p>"التجربة كانت سلسة وساعدتني على التواصل مع زملائي."</p>
-          <p class="author">ليلى</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p>"أشعر بالثقة كلما استخدمت هذه الخدمة، التحديثات مستمرة وفعالة."</p>
-          <p class="author">خالد</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star-half-alt"></i>
-          </div>
-          <p>"خدمة برمجة الموقع حسب الطلب كانت احترافية وأسعار مناسبة."</p>
-          <p class="author">نور</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p>"سهولة الاستخدام والتصميم الرائع خلاني أوصي بها لكل معارفي."</p>
-          <p class="author">أحمد</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p>"أفضل استثمار في التقنية، فعلاً غيّرت طريقتي في التواصل."</p>
-          <p class="author">ريم</p>
+        <div class="faq">
+          <details open>
+            <summary>هل الميدالية تعمل على كل الجوالات؟</summary>
+            <p>تعمل على أغلب الأجهزة التي تدعم NFC، خصوصًا الإصدارات الحديثة من Android وiOS.</p>
+          </details>
+          <details>
+            <summary>هل أحتاج تطبيق خاص للتشغيل؟</summary>
+            <p>عادة لا، في الغالب يتم التعرف مباشرة عبر نظام الجوال.</p>
+          </details>
+          <details>
+            <summary>هل أقدر أغيّر البيانات بعد الشراء؟</summary>
+            <p>نعم، يمكنك تحديث البيانات بسهولة دون شراء ميدالية جديدة.</p>
+          </details>
+          <details>
+            <summary>كم مدة تجهيز الطلب؟</summary>
+            <p>يختلف حسب الكمية ونوع التخصيص، ويتم توضيحه لك فور التواصل.</p>
+          </details>
+          <details>
+            <summary>هل أقدر أطلب كمية للشركات أو الفعاليات؟</summary>
+            <p>نعم، متاح طلب كميات مع تجهيز مناسب للجهات والشركات والمعارض.</p>
+          </details>
+          <details>
+            <summary>هل فيها مقاومة للماء؟</summary>
+            <p>نعم، الميدالية مقاومة للماء والغبار للاستخدام اليومي بشكل آمن.</p>
+          </details>
+          <details>
+            <summary>هل فيه ضمان على المنتج؟</summary>
+            <p>يوجد ضمان على سلامة التشغيل الأساسية، وتفاصيله يتم توضيحها عند الطلب.</p>
+          </details>
+          <details>
+            <summary>هل أقدر أطلب صفحة تعريف خاصة باسمي؟</summary>
+            <p>أكيد، متاح تصميم صفحة مخصصة مرتبطة مباشرة بالميدالية حسب طلبك.</p>
+          </details>
+          <details>
+            <summary>كيف أتواصل لو احتجت تعديل بعد الشراء؟</summary>
+            <p>من خلال أزرار التواصل (واتساب أو تيليجرام) ويتم تنفيذ التعديلات بسرعة.</p>
+          </details>
+          <details>
+            <summary>هل يلزم إنترنت أثناء الاستخدام؟</summary>
+            <p>قراءة الشريحة NFC نفسها فورية، وبعض الروابط أو المحتوى يحتاج اتصال إنترنت.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- قسم الأسئلة الشائعة -->
-    <section class="faq-section" id="faq">
-      <h2 class="section-title">الأسئلة الشائعة</h2>
-      <div class="faq-item">
-        <details>
-          <summary>ما هي تقنية NFC؟</summary>
-          <p>NFC (الاتصال قريب المدى) هي تقنية تسمح بتبادل البيانات بين الأجهزة بمجرد تقريبها.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>كيف يمكنني تفعيل NFC في هاتفي؟</summary>
-          <p>يمكنك تفعيل NFC من خلال إعدادات الهاتف، عادةً في قسم الاتصالات أو الإعدادات المتقدمة.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>هل الميدالية آمنة للاستخدام؟</summary>
-          <p>نعم، الميدالية تستخدم تشفيراً متقدماً لضمان أمان بياناتك الشخصية.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>كيف يمكنني تحديث بيانات الميدالية؟</summary>
-          <p>يمكنك تحديث بيانات الميدالية عن بعد عبر التطبيق أو من خلال الموقع المخصص لذلك.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>ما هي الاستخدامات الإضافية للميدالية؟</summary>
-          <p>يمكن استخدامها كبطاقة تعريف شخصية، بطاقة تعريف صحية، أو للتحكم في الأجهزة الذكية.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>هل تدعم الميدالية أنظمة تشغيل متعددة؟</summary>
-          <p>نعم، تدعم معظم أنظمة تشغيل الهواتف الذكية الحديثة التي تحتوي على خاصية NFC.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>ما هو نطاق قراءة الميدالية؟</summary>
-          <p>يمكن للهاتف قراءة الميدالية من مسافة تتراوح بين 1 إلى 5 سم.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>هل تتطلب الميدالية صيانة دورية؟</summary>
-          <p>لا، الميدالية مصممة للعمل لفترة طويلة دون الحاجة إلى صيانة.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>ما هي متطلبات برمجة الموقع حسب الطلب؟</summary>
-          <p>يجب التواصل مع المطور لتحديد احتياجاتك وسنقدم لك حلاً مخصصاً يلبي تلك المتطلبات.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>هل يوجد ضمان على المنتج؟</summary>
-          <p>نعم، نقدم ضماناً لمدة محددة على جودة وأداء الميدالية.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- قسم العرض الخاص (العد التنازلي) -->
-    <section class="offer-section" id="offer">
-      <h2>عرض خاص لفترة محدودة!</h2>
-      <p>احصل على خصم 60% عند الشراء خلال:</p>
-      <div class="countdown" id="countdown">00:00:00:00</div>
-    </section>
-
-    <!-- قسم التواصل -->
-    <section class="contact-section" id="contact">
-      <h2 class="section-title" style="color: #fff;">تواصل معنا</h2>
-      <p>نحن جاهزون للإجابة على جميع استفساراتك</p>
-      <div class="social-links" style="margin-top: 1rem;">
-        <a href="https://wa.me/966535964292" class="social-link" target="_blank">
-          <i class="fab fa-whatsapp"></i>
-        </a>
-        <a href="https://t.me/wow1505" class="social-link" target="_blank">
-          <i class="fab fa-telegram"></i>
-        </a>
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="contact-card">
+          <h2>جاهز ترفع حضورك الرقمي لمستوى ثاني؟</h2>
+          <p>كلمني الآن ونبدأ تجهيز طلبك أو صفحتك المخصصة خلال دقائق.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/966535964292" target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i> تواصل واتساب
+            </a>
+            <a class="btn btn-ghost" href="https://t.me/wow1505" target="_blank" rel="noopener">
+              <i class="fa-brands fa-telegram"></i> تواصل تيليجرام
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- التذييل -->
   <footer class="footer">
-    <p>&copy; جميع الحقوق محفوظة للطالب فهد عبد الله القحطاني</p>
+    <strong>جميع الحقوق محفوظة © 2026 فهد عبد الله القحطاني</strong>
+    <p class="footer-sub">تصميم وتطوير صفحة الميدالية الذكية NFC</p>
   </footer>
 
-  <!-- جافاسكريبت العد التنازلي للعرض الخاص -->
   <script>
-    function countdownTimer() {
-      const targetDate = new Date();
-      targetDate.setDate(targetDate.getDate() + 7);
-      const countdownElement = document.getElementById('countdown');
-      function updateCountdown() {
-        const now = new Date().getTime();
-        const distance = targetDate.getTime() - now;
-        if (distance < 0) {
-          countdownElement.innerHTML = "انتهى العرض";
-          clearInterval(interval);
+    (function productGallery() {
+      const mainImage = document.getElementById("mainProductImage");
+      const thumbButtons = document.querySelectorAll(".thumb-btn");
+
+      thumbButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const src = button.getAttribute("data-src");
+          if (!src || !mainImage) {
+            return;
+          }
+
+          mainImage.src = src;
+          thumbButtons.forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+        });
+      });
+    })();
+
+    (function testimonialsSlider() {
+      const track = document.getElementById("testimonialsTrack");
+      const slides = Array.from(document.querySelectorAll("#testimonialsTrack .quote"));
+      const nextButton = document.getElementById("nextTestimonial");
+      const prevButton = document.getElementById("prevTestimonial");
+      const dotsContainer = document.getElementById("testimonialDots");
+
+      if (!track || slides.length === 0 || !nextButton || !prevButton || !dotsContainer) {
+        return;
+      }
+
+      let currentIndex = 0;
+      let autoTimer;
+
+      slides.forEach((_, index) => {
+        const dot = document.createElement("span");
+        dot.className = "testimonial-dot";
+        dot.setAttribute("data-index", String(index));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.querySelectorAll(".testimonial-dot"));
+
+      function updateSlider(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(${currentIndex * -100}%)`;
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === currentIndex);
+        });
+      }
+
+      function restartAutoPlay() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(() => {
+          updateSlider(currentIndex + 1);
+        }, 4200);
+      }
+
+      nextButton.addEventListener("click", () => {
+        updateSlider(currentIndex + 1);
+        restartAutoPlay();
+      });
+
+      prevButton.addEventListener("click", () => {
+        updateSlider(currentIndex - 1);
+        restartAutoPlay();
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const index = Number(dot.getAttribute("data-index"));
+          updateSlider(index);
+          restartAutoPlay();
+        });
+      });
+
+      updateSlider(0);
+      restartAutoPlay();
+    })();
+
+    (function faqAccordion() {
+      const faqItems = Array.from(document.querySelectorAll(".faq details"));
+      if (faqItems.length === 0) {
+        return;
+      }
+
+      faqItems.forEach((item) => {
+        item.addEventListener("toggle", () => {
+          if (!item.open) {
+            return;
+          }
+
+          faqItems.forEach((otherItem) => {
+            if (otherItem !== item) {
+              otherItem.open = false;
+            }
+          });
+        });
+      });
+    })();
+
+    (function startCountdown() {
+      const target = new Date();
+      target.setDate(target.getDate() + 7);
+      const el = document.getElementById("countdown");
+
+      function tick() {
+        const now = Date.now();
+        const diff = target.getTime() - now;
+
+        if (diff <= 0) {
+          el.textContent = "انتهى العرض";
           return;
         }
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-        countdownElement.innerHTML = `${days.toString().padStart(2, '0')}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        el.textContent = [days, hours, minutes, seconds]
+          .map((value) => String(value).padStart(2, "0"))
+          .join(":");
+
+        requestAnimationFrame(() => {
+          setTimeout(tick, 1000);
+        });
       }
-      updateCountdown();
-      const interval = setInterval(updateCountdown, 1000);
-    }
-    countdownTimer();
+
+      tick();
+    })();
   </script>
 </body>
 </html>
