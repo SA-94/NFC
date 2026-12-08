@@ -55,9 +55,9 @@ h1{position:relative;font-family:Cormorant,Georgia,serif;font-weight:600;font-si
     <div class="dept">Department of Arid Land Agriculture</div>
   </div>
 
-  <a class="save" href="contact.vcf">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.6-3.6 3.3-5.6 6.5-5.6 1.4 0 2.7.4 3.8 1.1"/><path d="M18.5 14v6M15.5 17h6"/></svg>
-    Save Contact
+  <a class="save" id="saveCard" href="card.jpg" download="Dr Mohammed Abdalla - Card.jpg">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
+    Save Card
   </a>
   <div class="btns">
     <a class="btn" href="tel:+966508866270"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#CDAE6E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>Call</a>
@@ -74,25 +74,28 @@ h1{position:relative;font-family:Cormorant,Georgia,serif;font-weight:600;font-si
 </main>
 <script>
 {
-  // Android: open the Contacts app's "new contact" screen pre-filled, instead of downloading the .vcf
-  // (some phones open downloaded .vcf files in a document viewer). iPhone keeps contact.vcf,
-  // which Safari shows as a contact card with "Add to Contacts".
-  const a = document.querySelector('.save');
-  if (a && /Android/i.test(navigator.userAgent)) {
-    const enc = encodeURIComponent;
-    const f = {
-      name: 'Dr. Mohammed Salih Adam Abdalla',
-      phone: '+966508866270',
-      email: 'khabir3@hotmail.com',
-      company: 'King Faisal University',
-      job_title: 'Department of Arid Land Agriculture',
-      postal: 'P.O. Box 400, Al Hofuf 13982, Al Ahsa, Saudi Arabia'
-    };
-    const extras = Object.keys(f).map((k) => 'S.' + k + '=' + enc(f[k])).join(';');
-    const fallback = new URL('contact.vcf', location.href).href;
-    a.href = 'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;'
-      + extras + ';S.browser_fallback_url=' + enc(fallback) + ';end';
+  const btn = document.getElementById('saveCard');
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let cardFile = null;
+  if (isIOS && navigator.canShare) {
+    fetch('card.jpg')
+      .then((r) => r.ok ? r.blob() : null)
+      .then((b) => {
+        if (!b) return;
+        const f = new File([b], 'Dr Mohammed Abdalla - Card.jpg', { type: 'image/jpeg' });
+        if (navigator.canShare({ files: [f] })) cardFile = f;
+      })
+      .catch(() => {});
   }
+  btn.addEventListener('click', (e) => {
+    if (!cardFile) return; // Android, desktop, older iOS: normal download
+    e.preventDefault();
+    navigator.share({ files: [cardFile] }).catch((err) => {
+      if (err && err.name === 'AbortError') return; // user closed the sheet
+      window.location.href = 'card.jpg';           // fallback: open image, long-press to save
+    });
+  });
 }
 </script>
 </body></html>
